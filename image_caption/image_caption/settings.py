@@ -10,7 +10,11 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+from django.core.management.utils import get_random_secret_key
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -19,13 +23,22 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-+r4z%dr+4jj+re4&v==wz!ggin)drl9eekf9xqc1#i55dtwcr#'
+# Settings come from the environment or from a .env file next to the README. See .env.example
+load_dotenv(BASE_DIR.parent / '.env')
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Without a key, each start gets a new one. That is enough for local use
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or get_random_secret_key()
 
-ALLOWED_HOSTS = []
+# Turn this off (DJANGO_DEBUG=false) before other people can reach the app
+DEBUG = os.environ.get('DJANGO_DEBUG', 'true').lower() == 'true'
+
+ALLOWED_HOSTS = [host.strip() for host in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if host.strip()]
+
+# Captioning. Any BLIP or BLIP-2 model from Hugging Face, such as Salesforce/blip2-opt-2.7b
+CAPTION_MODEL = os.environ.get('CAPTION_MODEL') or 'Salesforce/blip-image-captioning-base'
+MAX_UPLOAD_MB = int(os.environ.get('MAX_UPLOAD_MB') or 100)
+MAX_IMAGES = 5
+MAX_VIDEO_FRAMES = 12
 
 
 
@@ -47,10 +60,8 @@ INSTALLED_APPS += [
     'captions',
 ]
 
-# Configure static and media files
+# Configure static files
 STATIC_URL = '/static/'
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
 STATICFILES_DIRS = [BASE_DIR / 'captions/static']
 
 

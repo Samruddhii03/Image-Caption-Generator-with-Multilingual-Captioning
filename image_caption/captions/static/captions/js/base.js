@@ -1,14 +1,24 @@
 document.getElementById('captionForm').onsubmit = function(e) {
     e.preventDefault();
 
-    const form = new FormData(this);
-    const fileInput = document.getElementById('media');
-    const file = fileInput.files[0];
-    if (!file) return;
+    const files = Array.from(document.getElementById('media').files);
+    if (!files.length) return;
 
-    const type = file.type.startsWith('video') ? 'video' : 'image';
+    const maxImages = Number(this.dataset.maxImages);
+    const videos = files.filter(file => file.type.startsWith('video/'));
+    if (videos.length && files.length > 1) {
+        alert('Please choose either one video or only images.');
+        return;
+    }
+    if (files.length > maxImages) {
+        alert(`Please choose at most ${maxImages} images.`);
+        return;
+    }
+
+    const type = videos.length ? 'video' : 'image';
+    const form = new FormData(this);
     form.delete('image');
-    form.append(type, file);
+    files.forEach(file => form.append(type, file));
 
     // Show loading, hide button
     document.getElementById('generateBtn').style.display = 'none';
@@ -23,26 +33,41 @@ document.getElementById('captionForm').onsubmit = function(e) {
     })
     .then(res => res.json())
     .then(data => {
-        document.getElementById('generateBtn').style.display = 'inline';
-        document.getElementById('loadingMessage').style.display = 'none';
-
         if (data.status === 'success') {
             document.getElementById('captionText').innerText = data.caption;
-            const preview = document.getElementById('mediaPreview');
-            preview.innerHTML = type === 'image'
-                ? `<img src="${data.media_url}" class="img-fluid" style="max-width: 400px;">`
-                : `<video src="${data.media_url}" controls style="max-width: 400px;"></video>`;
+            document.getElementById('captionNote').innerText = data.note || '';
+            showPreview(files, type);
             document.getElementById('result').style.display = 'block';
         } else {
             alert(data.message);
         }
     })
     .catch(err => {
+        alert('Something went wrong! ' + err);
+    })
+    .finally(() => {
         document.getElementById('generateBtn').style.display = 'inline';
         document.getElementById('loadingMessage').style.display = 'none';
-        alert('Something went wrong! ' + err);
     });
 };
+
+// The preview comes from the browser, because the server does not keep the files
+function showPreview(files, type) {
+    const preview = document.getElementById('mediaPreview');
+    preview.querySelectorAll('img, video').forEach(old => URL.revokeObjectURL(old.src));
+    preview.replaceChildren(...files.map(file => {
+        const element = document.createElement(type === 'image' ? 'img' : 'video');
+        element.src = URL.createObjectURL(file);
+        element.style.maxWidth = '400px';
+        if (type === 'image') {
+            element.className = 'img-fluid me-2 mb-2';
+            element.alt = file.name;
+        } else {
+            element.controls = true;
+        }
+        return element;
+    }));
+}
 
 // CSRF helper
 function getCookie(name) {

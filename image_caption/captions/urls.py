@@ -1,6 +1,5 @@
 from django.urls import path
-# from .views.views1 import index
-from .views.views2 import generate_caption_view,index
+from .views import generate_caption_view, index
 
 urlpatterns = [
     path('', index, name='index'),

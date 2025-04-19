@@ -1,2 +1,20 @@
-__pycache__/\n*.pyc\ncheckpoints/\ndata/processed_data/\n
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Settings and local data
 .env
+db.sqlite3
+media/
+
+# Dataset, features and trained models
+data/
+checkpoints/
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

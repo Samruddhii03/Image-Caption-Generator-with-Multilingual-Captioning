@@ -1,0 +1,21 @@
+#captionForm label {
+    font-weight: 500;
+}
+
+#loadingMessage .spinner-border {
+    margin-right: 8px;
+}
+
+#captionText {
+    font-family: 'Courier New', Courier, monospace;
+    white-space: pre-wrap;
+}
+
+.card {
+    border-radius: 10px;
+}
+
+.container h1 {
+    font-weight: bold;
+    color: #2c3e50;
+}

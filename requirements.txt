@@ -1,0 +1,12 @@
+django
+torch
+torchvision
+torchaudio
+transformers
+accelerate
+pillow
+opencv-python
+moviepy
+deep-translator
+tqdm
+matplotlib

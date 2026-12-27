@@ -259,4 +259,4 @@ The 20 tests replace the large models with small stand-ins, so they need no down
 
 The code is under the [MIT licence](LICENSE). The models and the dataset have their own terms: [BLIP base](https://huggingface.co/Salesforce/blip-image-captioning-base) (BSD-3-Clause), [mBART-50](https://huggingface.co/facebook/mbart-large-50-many-to-many-mmt) (MIT, from fairseq), and Flickr8k, which is not included here. The photos in the screenshot come from the scikit-image samples: coffee by Rachel Michetti and cat by Stefan van der Walt (both CC0), rocket by SpaceX (public domain).
 
-Built by [Samruddhi Patil](https://github.com/Samruddhii03). The papers were written with Swarda Jangam and Prof. Tejaswini Mali (2024), and with Swarda Jangam and Nikita Khawase (2025).
+Built by [Samruddhi Patil](https://github.com/Samruddhii03). 
